@@ -1,24 +1,18 @@
 /* ============================================
-   PALETA VERDE MILITAR — TEMA CLARO
-   Inspirada en paisaje islandés: oliva, crema, teal
+   PALETA VERDE MILITAR — TEMA CLARO PREMIUM
    ============================================ */
 :root {
-  /* Background & Surfaces (Base clara cálida) */
-  --color-background: #f4f1e8;
+  --color-background: #f5f2e8;
   --color-on-background: #1a1d13;
-
   --color-surface: #ffffff;
   --color-on-surface: #1a1d13;
   --color-surface-variant: #ebe8db;
   --color-on-surface-variant: #5a5d4a;
-
   --color-surface-container-lowest: #ffffff;
-  --color-surface-container-low: #f8f5ec;
+  --color-surface-container-low: #faf7ee;
   --color-surface-container: #f0ede0;
   --color-surface-container-high: #e8e4d0;
   --color-surface-container-highest: #ddd9c4;
-
-  /* Primary — Verde Militar Profundo */
   --color-primary: #4a5d23;
   --color-on-primary: #ffffff;
   --color-primary-container: #c5d07a;
@@ -26,48 +20,79 @@
   --color-primary-fixed: #4a5d23;
   --color-primary-fixed-dim: #6d7d33;
   --color-inverse-primary: #a8b845;
-
-  /* Secondary — Oliva */
   --color-secondary: #6d7d33;
   --color-on-secondary: #ffffff;
   --color-secondary-container: #d4dd8a;
   --color-on-secondary-container: #1f2408;
-
-  /* Tertiary — Khaki / Ocre */
   --color-tertiary: #8a7d4a;
   --color-on-tertiary: #ffffff;
   --color-tertiary-container: #e8ddc0;
   --color-on-tertiary-container: #1a1508;
-
-  /* Accent — Azul Verdoso (contraste fresco) */
   --color-accent: #3a6a6d;
   --color-accent-dim: #2a5a5d;
-
-  /* Error */
   --color-error: #b33a1a;
   --color-on-error: #ffffff;
   --color-error-container: #f4d0c0;
   --color-on-error-container: #4a1808;
-
-  /* Outline */
   --color-outline: #8a8d70;
   --color-outline-variant: #d0ccb0;
 }
 
 /* ============================================
-   TEXTURAS DE FONDO
+   TEXTURAS Y EFECTOS DE FONDO
    ============================================ */
 .dot-pattern {
   background-image: radial-gradient(circle at 1px 1px,
-    rgba(74, 93, 35, 0.07) 1px, transparent 0);
-  background-size: 28px 28px;
+    rgba(74, 93, 35, 0.06) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+.grid-pattern {
+  background-image:
+    linear-gradient(rgba(74, 93, 35, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(74, 93, 35, 0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
 }
 
 .hero-gradient {
-  background: linear-gradient(180deg,
-    rgba(74, 93, 35, 0.06) 0%,
-    rgba(74, 93, 35, 0.02) 40%,
-    transparent 100%);
+  background: radial-gradient(ellipse 80% 50% at 50% 0%,
+    rgba(74, 93, 35, 0.12) 0%,
+    rgba(74, 93, 35, 0.04) 40%,
+    transparent 70%);
+}
+
+.mesh-gradient {
+  background:
+    radial-gradient(circle at 15% 20%, rgba(74, 93, 35, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 85% 60%, rgba(58, 106, 109, 0.06) 0%, transparent 40%),
+    radial-gradient(circle at 50% 100%, rgba(138, 125, 74, 0.05) 0%, transparent 40%);
+}
+
+/* Grain overlay */
+.grain::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+  opacity: 0.03;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+
+/* ============================================
+   GLASSMORPHISM
+   ============================================ */
+.glass {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.glass-dark {
+  background: rgba(26, 29, 19, 0.85);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
 }
 
 /* ============================================
@@ -77,10 +102,7 @@
   from { opacity: 0; transform: translateY(28px); }
   to   { opacity: 1; transform: translateY(0); }
 }
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to   { opacity: 1; }
-}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 @keyframes scaleIn {
   from { opacity: 0; transform: scale(0.94); }
   to   { opacity: 1; transform: scale(1); }
@@ -103,8 +125,8 @@
   50%      { transform: translateY(-12px); }
 }
 @keyframes glowPulse {
-  0%, 100% { opacity: 0.15; }
-  50%      { opacity: 0.3; }
+  0%, 100% { opacity: 0.12; }
+  50%      { opacity: 0.25; }
 }
 @keyframes shimmer {
   0%   { background-position: -200% 0; }
@@ -122,92 +144,105 @@
   from { opacity: 0; }
   to   { opacity: 1; }
 }
+@keyframes navIndicator {
+  from { transform: translateX(var(--from-x, 0)); }
+  to   { transform: translateX(var(--to-x, 0)); }
+}
+@keyframes scrollDown {
+  0%   { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(12px); opacity: 0; }
+}
 
 /* ============================================
-   ANIMACIONES — Clases utilitarias
+   SCROLL REVEAL
    ============================================ */
 .reveal {
   opacity: 0;
   transform: translateY(28px);
-  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
+.reveal.is-visible { opacity: 1; transform: translateY(0); }
 .reveal-delay-1 { transition-delay: 0.08s; }
 .reveal-delay-2 { transition-delay: 0.16s; }
 .reveal-delay-3 { transition-delay: 0.24s; }
 .reveal-delay-4 { transition-delay: 0.32s; }
 .reveal-delay-5 { transition-delay: 0.40s; }
-
 .reveal-scale    { transform: scale(0.94); }
 .reveal-scale.is-visible { transform: scale(1); }
-
 .reveal-left  { transform: translateX(-36px); }
 .reveal-left.is-visible  { transform: translateX(0); }
-
 .reveal-right { transform: translateX(36px); }
 .reveal-right.is-visible { transform: translateX(0); }
 
-/* Ambient */
+/* ============================================
+   EFECTOS PREMIUM
+   ============================================ */
 .ambient-glow { animation: glowPulse 6s ease-in-out infinite; }
 .ambient-float { animation: float 7s ease-in-out infinite; }
-
-/* Animated gradient text */
 .animated-gradient {
   background-size: 200% auto;
   animation: gradientShift 5s ease infinite;
 }
 
 /* Shimmer button */
-.shimmer-btn {
-  position: relative;
-  overflow: hidden;
-}
+.shimmer-btn { position: relative; overflow: hidden; }
 .shimmer-btn::after {
   content: '';
   position: absolute;
   inset: 0;
   background: linear-gradient(110deg,
-    transparent 25%,
-    rgba(255, 255, 255, 0.25) 50%,
-    transparent 75%);
+    transparent 25%, rgba(255, 255, 255, 0.3) 50%, transparent 75%);
   background-size: 200% 100%;
   opacity: 0;
   transition: opacity 0.3s;
 }
-.shimmer-btn:hover::after {
-  opacity: 1;
-  animation: shimmer 1.5s ease infinite;
-}
+.shimmer-btn:hover::after { opacity: 1; animation: shimmer 1.5s ease infinite; }
 
-/* Card hover */
+/* Card hover con tilt */
 .card-lift {
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
-              box-shadow 0.35s ease,
-              border-color 0.35s ease;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.4s ease, border-color 0.4s ease;
 }
 .card-lift:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 32px rgba(74, 93, 35, 0.12);
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px -12px rgba(74, 93, 35, 0.18),
+              0 4px 12px rgba(74, 93, 35, 0.08);
+}
+
+/* Glow shadow para botones primarios */
+.glow-primary {
+  box-shadow: 0 4px 20px rgba(74, 93, 35, 0.25);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+.glow-primary:hover {
+  box-shadow: 0 8px 32px rgba(74, 93, 35, 0.35);
+  transform: translateY(-2px);
 }
 
 /* Terminal cursor */
 .terminal-cursor { animation: blink 1.2s step-end infinite; }
 
-/* Modal animations */
-.modal-overlay {
-  animation: overlayIn 0.25s ease forwards;
-}
-.modal-content {
-  animation: modalIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+/* Modal */
+.modal-overlay { animation: overlayIn 0.25s ease forwards; }
+.modal-content { animation: modalIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+/* Scroll indicator */
+.scroll-indicator { animation: scrollDown 1.8s ease-in-out infinite; }
+
+/* Number decorative */
+.decorative-number {
+  font-size: 7rem;
+  line-height: 1;
+  font-weight: 800;
+  opacity: 0.06;
+  position: absolute;
+  pointer-events: none;
+  user-select: none;
 }
 
 /* ============================================
-   BASE STYLES
+   BASE
    ============================================ */
 @layer base {
   html, body { margin: 0; padding: 0; }
@@ -216,7 +251,6 @@
   main > :first-child { margin-top: 0 !important; }
   main > :last-child  { margin-bottom: 0 !important; }
 }
-
 ::-webkit-scrollbar { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
