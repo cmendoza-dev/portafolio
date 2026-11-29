@@ -1,5 +1,5 @@
 /* ============================================
-   PALETA VERDE MILITAR — TEMA CLARO PREMIUM
+   PALETA VERDE MILITAR — TEMA CLARO PREMIUM v5.0
    ============================================ */
 :root {
   --color-background: #f5f2e8;
@@ -39,33 +39,33 @@
 }
 
 /* ============================================
-   TEXTURAS Y EFECTOS DE FONDO
+   TEXTURAS Y EFECTOS DE FONDO PREMIUM
    ============================================ */
 .dot-pattern {
   background-image: radial-gradient(circle at 1px 1px,
-    rgba(74, 93, 35, 0.06) 1px, transparent 0);
+    rgba(74, 93, 35, 0.05) 1px, transparent 0);
   background-size: 24px 24px;
 }
 
 .grid-pattern {
   background-image:
-    linear-gradient(rgba(74, 93, 35, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(74, 93, 35, 0.04) 1px, transparent 1px);
+    linear-gradient(rgba(74, 93, 35, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(74, 93, 35, 0.03) 1px, transparent 1px);
   background-size: 60px 60px;
 }
 
 .hero-gradient {
   background: radial-gradient(ellipse 80% 50% at 50% 0%,
-    rgba(74, 93, 35, 0.12) 0%,
-    rgba(74, 93, 35, 0.04) 40%,
+    rgba(74, 93, 35, 0.10) 0%,
+    rgba(74, 93, 35, 0.03) 40%,
     transparent 70%);
 }
 
 .mesh-gradient {
   background:
-    radial-gradient(circle at 15% 20%, rgba(74, 93, 35, 0.08) 0%, transparent 40%),
-    radial-gradient(circle at 85% 60%, rgba(58, 106, 109, 0.06) 0%, transparent 40%),
-    radial-gradient(circle at 50% 100%, rgba(138, 125, 74, 0.05) 0%, transparent 40%);
+    radial-gradient(circle at 15% 20%, rgba(74, 93, 35, 0.07) 0%, transparent 40%),
+    radial-gradient(circle at 85% 60%, rgba(58, 106, 109, 0.05) 0%, transparent 40%),
+    radial-gradient(circle at 50% 100%, rgba(138, 125, 74, 0.04) 0%, transparent 40%);
 }
 
 /* Grain overlay */
@@ -74,25 +74,58 @@
   position: absolute;
   inset: 0;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
-  opacity: 0.03;
+  opacity: 0.025;
   pointer-events: none;
   mix-blend-mode: multiply;
 }
 
 /* ============================================
-   GLASSMORPHISM
+   GLASSMORPHISM PREMIUM
    ============================================ */
 .glass {
-  background: rgba(255, 255, 255, 0.72);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.68);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.6);
 }
 
-.glass-dark {
-  background: rgba(26, 29, 19, 0.85);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
+.glass-nav {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(24px) saturate(200%);
+  -webkit-backdrop-filter: blur(24px) saturate(200%);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 8px 32px rgba(74, 93, 35, 0.06),
+              0 1px 0 rgba(255, 255, 255, 0.8) inset;
+}
+
+/* ============================================
+   SCROLL PROGRESS BAR
+   ============================================ */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-accent), var(--color-secondary));
+  z-index: 100;
+  transition: width 0.1s ease;
+  border-radius: 0 4px 4px 0;
+}
+
+/* ============================================
+   CUSTOM CURSOR GLOW
+   ============================================ */
+.cursor-glow {
+  position: fixed;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(74, 93, 35, 0.06) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 1;
+  transform: translate(-50%, -50%);
+  transition: transform 0.15s ease-out;
+  mix-blend-mode: multiply;
 }
 
 /* ============================================
@@ -107,14 +140,6 @@
   from { opacity: 0; transform: scale(0.94); }
   to   { opacity: 1; transform: scale(1); }
 }
-@keyframes slideInLeft {
-  from { opacity: 0; transform: translateX(-36px); }
-  to   { opacity: 1; transform: translateX(0); }
-}
-@keyframes slideInRight {
-  from { opacity: 0; transform: translateX(36px); }
-  to   { opacity: 1; transform: translateX(0); }
-}
 @keyframes gradientShift {
   0%   { background-position: 0% 50%; }
   50%  { background-position: 100% 50%; }
@@ -126,7 +151,7 @@
 }
 @keyframes glowPulse {
   0%, 100% { opacity: 0.12; }
-  50%      { opacity: 0.25; }
+  50%      { opacity: 0.22; }
 }
 @keyframes shimmer {
   0%   { background-position: -200% 0; }
@@ -144,13 +169,22 @@
   from { opacity: 0; }
   to   { opacity: 1; }
 }
-@keyframes navIndicator {
-  from { transform: translateX(var(--from-x, 0)); }
-  to   { transform: translateX(var(--to-x, 0)); }
-}
 @keyframes scrollDown {
   0%   { transform: translateY(0); opacity: 1; }
   100% { transform: translateY(12px); opacity: 0; }
+}
+@keyframes marquee {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+@keyframes pulseRing {
+  0%   { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4); }
+  70%  { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+}
+@keyframes shimmerBorder {
+  0%   { background-position: 200% center; }
+  100% { background-position: -200% center; }
 }
 
 /* ============================================
@@ -199,7 +233,18 @@
 }
 .shimmer-btn:hover::after { opacity: 1; animation: shimmer 1.5s ease infinite; }
 
-/* Card hover con tilt */
+/* Card hover con tilt 3D */
+.card-tilt {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.4s ease, border-color 0.4s ease;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.card-tilt:hover {
+  box-shadow: 0 24px 48px -16px rgba(74, 93, 35, 0.20),
+              0 4px 12px rgba(74, 93, 35, 0.08);
+}
+
 .card-lift {
   transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
               box-shadow 0.4s ease, border-color 0.4s ease;
@@ -220,6 +265,28 @@
   transform: translateY(-2px);
 }
 
+/* Gradient border on hover */
+.gradient-border {
+  position: relative;
+}
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-accent), var(--color-secondary));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+.gradient-border:hover::before {
+  opacity: 1;
+}
+
 /* Terminal cursor */
 .terminal-cursor { animation: blink 1.2s step-end infinite; }
 
@@ -235,10 +302,84 @@
   font-size: 7rem;
   line-height: 1;
   font-weight: 800;
-  opacity: 0.06;
+  opacity: 0.05;
   position: absolute;
   pointer-events: none;
   user-select: none;
+  transition: opacity 0.4s ease;
+}
+.card-lift:hover .decorative-number,
+.card-tilt:hover .decorative-number {
+  opacity: 0.12;
+}
+
+/* ============================================
+   LIVE BADGE (pulsing green dot)
+   ============================================ */
+.live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22c55e;
+  animation: pulseRing 2s infinite;
+}
+
+/* ============================================
+   MARQUEE (infinite scroll tech stack)
+   ============================================ */
+.marquee-container {
+  overflow: hidden;
+  position: relative;
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+.marquee-track {
+  display: flex;
+  gap: 2rem;
+  animation: marquee 30s linear infinite;
+  width: max-content;
+}
+.marquee-container:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* ============================================
+   MAGNETIC BUTTON
+   ============================================ */
+.magnetic {
+  transition: transform 0.2s ease-out;
+  will-change: transform;
+}
+
+/* ============================================
+   NUMBER COUNTER
+   ============================================ */
+.counter {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================
+   SCROLL TO TOP
+   ============================================ */
+.scroll-top {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 50;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  transform: translateY(20px);
+}
+.scroll-top.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
 }
 
 /* ============================================
@@ -259,4 +400,9 @@
     transition-duration: 0.01ms !important;
   }
   .reveal { opacity: 1; transform: none; }
+}
+
+/* Hide cursor glow on mobile */
+@media (max-width: 768px) {
+  .cursor-glow { display: none; }
 }

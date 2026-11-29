@@ -1,6 +1,6 @@
 /* ============================================
-   ANIMATIONS.JS v3.2
-   Scroll Reveal + Nav + Modal + Cursor + Tilt
+   ANIMATIONS.JS v5.0 — Premium Interactions
+   Cursor Glow + Magnetic + Tilt + Counters
    ============================================ */
 
 const projectsData = {
@@ -32,7 +32,7 @@ const projectsData = {
       { icon: "analytics", title: "Analíticas", desc: "Escaneos en tiempo real" },
       { icon: "palette", title: "Personalización", desc: "Estilos a medida" }
     ],
-    links: [{ label: "Visitar sitio", icon: "open_in_new", url: "https://enlazaqr.com/" }]
+    links: [{ label: "Visitar sitio en vivo", icon: "open_in_new", url: "https://enlazaqr.com/" }]
   },
   aepn: {
     title: "Sistema de Gestión AEPN",
@@ -47,7 +47,7 @@ const projectsData = {
       { icon: "event_available", title: "Asistencia", desc: "Seguimiento automático" },
       { icon: "description", title: "Reportes", desc: "Exportación PDF" }
     ],
-    links: [{ label: "Solicitar Demo", icon: "visibility", url: "#contacto" }]
+    links: [{ label: "Ver Screenshots", icon: "image", url: "#contacto" }]
   },
   fooddelivery: {
     title: "Food Delivery App",
@@ -79,10 +79,9 @@ const projectsData = {
   }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
   revealElements.forEach((el) => observer.observe(el));
 
-  /* ---- 2. Active Nav con indicador deslizante ---- */
+  /* ---- 2. Active Nav ---- */
   const sections = document.querySelectorAll('section[id]');
   const navLinks = document.querySelectorAll('nav a[data-path]');
-
   const navObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
@@ -109,7 +108,111 @@ const projectsData = {
     }, 500 + index * 300);
   });
 
-  /* ---- 4. Project Modal ---- */
+  /* ---- 4. Cursor Glow Follower ---- */
+  const cursorGlow = document.querySelector('.cursor-glow');
+  if (cursorGlow && window.matchMedia('(min-width: 769px)').matches) {
+    let mouseX = 0, mouseY = 0;
+    let glowX = 0, glowY = 0;
+    document.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+    });
+    const animateGlow = () => {
+      glowX += (mouseX - glowX) * 0.08;
+      glowY += (mouseY - glowY) * 0.08;
+      cursorGlow.style.transform = `translate(${glowX}px, ${glowY}px) translate(-50%, -50%)`;
+      requestAnimationFrame(animateGlow);
+    };
+    animateGlow();
+  }
+
+  /* ---- 5. Magnetic Buttons ---- */
+  const magneticElements = document.querySelectorAll('.magnetic');
+  magneticElements.forEach((el) => {
+    el.addEventListener('mousemove', (e) => {
+      const rect = el.getBoundingClientRect();
+      const x = e.clientX - rect.left - rect.width / 2;
+      const y = e.clientY - rect.top - rect.height / 2;
+      const strength = 0.25;
+      el.style.transform = `translate(${x * strength}px, ${y * strength}px)`;
+    });
+    el.addEventListener('mouseleave', () => {
+      el.style.transform = 'translate(0, 0)';
+    });
+  });
+
+  /* ---- 6. 3D Card Tilt ---- */
+  const tiltCards = document.querySelectorAll('.card-tilt');
+  tiltCards.forEach((card) => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+      const rotateX = ((y - centerY) / centerY) * -5;
+      const rotateY = ((x - centerX) / centerX) * 5;
+      card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-6px)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateY(0)';
+    });
+  });
+
+  /* ---- 7. Number Counters ---- */
+  const counters = document.querySelectorAll('[data-counter]');
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        const target = parseInt(el.getAttribute('data-counter'));
+        const suffix = el.getAttribute('data-suffix') || '';
+        const prefix = el.getAttribute('data-prefix') || '';
+        let current = 0;
+        const duration = 1800;
+        const startTime = performance.now();
+        const animate = (now) => {
+          const elapsed = now - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          const easeOut = 1 - Math.pow(1 - progress, 3);
+          current = Math.floor(easeOut * target);
+          el.textContent = prefix + current + suffix;
+          if (progress < 1) requestAnimationFrame(animate);
+          else el.textContent = prefix + target + suffix;
+        };
+        requestAnimationFrame(animate);
+        counterObserver.unobserve(el);
+      }
+    });
+  }, { threshold: 0.5 });
+  counters.forEach((c) => counterObserver.observe(c));
+
+  /* ---- 8. Scroll Progress Bar ---- */
+  const progressBar = document.querySelector('.scroll-progress');
+  const updateProgress = () => {
+    const scrollTop = window.pageYOffset;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = (scrollTop / docHeight) * 100;
+    if (progressBar) progressBar.style.width = progress + '%';
+  };
+  window.addEventListener('scroll', updateProgress, { passive: true });
+
+  /* ---- 9. Scroll to Top Button ---- */
+  const scrollTopBtn = document.querySelector('.scroll-top');
+  if (scrollTopBtn) {
+    window.addEventListener('scroll', () => {
+      if (window.pageYOffset > 600) {
+        scrollTopBtn.classList.add('visible');
+      } else {
+        scrollTopBtn.classList.remove('visible');
+      }
+    }, { passive: true });
+    scrollTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  /* ---- 10. Project Modal ---- */
   const modal = document.getElementById('project-modal');
   const closeBtn = document.getElementById('close-project-modal');
 
@@ -186,7 +289,7 @@ const projectsData = {
     if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) closeProjectModal();
   });
 
-  /* ---- 5. Contact form ---- */
+  /* ---- 11. Contact form ---- */
   const form = document.getElementById('contact-form');
   const feedback = document.getElementById('form-feedback');
   if (form && feedback) {
