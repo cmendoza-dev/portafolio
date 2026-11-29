@@ -1,23 +1,228 @@
-@layer base {
-  html,
-  body {
-    margin: 0;
-    padding: 0;
-  }
+/* ============================================
+   PALETA VERDE MILITAR — TEMA CLARO
+   Inspirada en paisaje islandés: oliva, crema, teal
+   ============================================ */
+:root {
+  /* Background & Surfaces (Base clara cálida) */
+  --color-background: #f4f1e8;
+  --color-on-background: #1a1d13;
 
-  body {
-    overscroll-behavior: none;
-  }
+  --color-surface: #ffffff;
+  --color-on-surface: #1a1d13;
+  --color-surface-variant: #ebe8db;
+  --color-on-surface-variant: #5a5d4a;
 
-  main > :first-child {
-    margin-top: 0 !important;
-  }
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f8f5ec;
+  --color-surface-container: #f0ede0;
+  --color-surface-container-high: #e8e4d0;
+  --color-surface-container-highest: #ddd9c4;
 
-  main > :last-child {
-    margin-bottom: 0 !important;
-  }
+  /* Primary — Verde Militar Profundo */
+  --color-primary: #4a5d23;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #c5d07a;
+  --color-on-primary-container: #1a2008;
+  --color-primary-fixed: #4a5d23;
+  --color-primary-fixed-dim: #6d7d33;
+  --color-inverse-primary: #a8b845;
+
+  /* Secondary — Oliva */
+  --color-secondary: #6d7d33;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #d4dd8a;
+  --color-on-secondary-container: #1f2408;
+
+  /* Tertiary — Khaki / Ocre */
+  --color-tertiary: #8a7d4a;
+  --color-on-tertiary: #ffffff;
+  --color-tertiary-container: #e8ddc0;
+  --color-on-tertiary-container: #1a1508;
+
+  /* Accent — Azul Verdoso (contraste fresco) */
+  --color-accent: #3a6a6d;
+  --color-accent-dim: #2a5a5d;
+
+  /* Error */
+  --color-error: #b33a1a;
+  --color-on-error: #ffffff;
+  --color-error-container: #f4d0c0;
+  --color-on-error-container: #4a1808;
+
+  /* Outline */
+  --color-outline: #8a8d70;
+  --color-outline-variant: #d0ccb0;
 }
 
-::-webkit-scrollbar {
-  display: none;
+/* ============================================
+   TEXTURAS DE FONDO
+   ============================================ */
+.dot-pattern {
+  background-image: radial-gradient(circle at 1px 1px,
+    rgba(74, 93, 35, 0.07) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+.hero-gradient {
+  background: linear-gradient(180deg,
+    rgba(74, 93, 35, 0.06) 0%,
+    rgba(74, 93, 35, 0.02) 40%,
+    transparent 100%);
+}
+
+/* ============================================
+   ANIMACIONES — Keyframes
+   ============================================ */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.94); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-36px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(36px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes gradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%      { transform: translateY(-12px); }
+}
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.15; }
+  50%      { opacity: 0.3; }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0; }
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.95) translateY(10px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+@keyframes overlayIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ============================================
+   ANIMACIONES — Clases utilitarias
+   ============================================ */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.08s; }
+.reveal-delay-2 { transition-delay: 0.16s; }
+.reveal-delay-3 { transition-delay: 0.24s; }
+.reveal-delay-4 { transition-delay: 0.32s; }
+.reveal-delay-5 { transition-delay: 0.40s; }
+
+.reveal-scale    { transform: scale(0.94); }
+.reveal-scale.is-visible { transform: scale(1); }
+
+.reveal-left  { transform: translateX(-36px); }
+.reveal-left.is-visible  { transform: translateX(0); }
+
+.reveal-right { transform: translateX(36px); }
+.reveal-right.is-visible { transform: translateX(0); }
+
+/* Ambient */
+.ambient-glow { animation: glowPulse 6s ease-in-out infinite; }
+.ambient-float { animation: float 7s ease-in-out infinite; }
+
+/* Animated gradient text */
+.animated-gradient {
+  background-size: 200% auto;
+  animation: gradientShift 5s ease infinite;
+}
+
+/* Shimmer button */
+.shimmer-btn {
+  position: relative;
+  overflow: hidden;
+}
+.shimmer-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg,
+    transparent 25%,
+    rgba(255, 255, 255, 0.25) 50%,
+    transparent 75%);
+  background-size: 200% 100%;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.shimmer-btn:hover::after {
+  opacity: 1;
+  animation: shimmer 1.5s ease infinite;
+}
+
+/* Card hover */
+.card-lift {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.35s ease,
+              border-color 0.35s ease;
+}
+.card-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(74, 93, 35, 0.12);
+}
+
+/* Terminal cursor */
+.terminal-cursor { animation: blink 1.2s step-end infinite; }
+
+/* Modal animations */
+.modal-overlay {
+  animation: overlayIn 0.25s ease forwards;
+}
+.modal-content {
+  animation: modalIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* ============================================
+   BASE STYLES
+   ============================================ */
+@layer base {
+  html, body { margin: 0; padding: 0; }
+  body { overscroll-behavior: none; }
+  html { scroll-behavior: smooth; }
+  main > :first-child { margin-top: 0 !important; }
+  main > :last-child  { margin-bottom: 0 !important; }
+}
+
+::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal { opacity: 1; transform: none; }
 }
